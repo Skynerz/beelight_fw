@@ -54,6 +54,10 @@ addTest(test_ScreenNavigation
     ui/test_ScreenNavigation.cpp
     ${SRC_DIR}/ui/ScreenNavigation.cpp)
 
+addTest(test_UserInputScreen
+    ui/test_UserInputScreen.cpp
+    ${SRC_DIR}/ui/UserInputScreen.cpp)
+
 addTest(test_NavigationModel
     model/test_NavigationModel.cpp
     ${SRC_DIR}/model/NavigationModel.cpp)
@@ -66,4 +70,3 @@ addTest(test_port_persistency_sim
     test_port_persistency_sim.cpp
     ${SRC_DIR}/sim/port_persistency_sim.c
     ${SRC_DIR}/sim/port_persistency_sim_int.c)
-

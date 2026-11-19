@@ -1,5 +1,7 @@
 #include "ble_characteristics.hpp"
+
 #include <Arduino.h>
+
 #include "BeeLog.hpp"
 #include "model/NavigationModel.hpp"
 

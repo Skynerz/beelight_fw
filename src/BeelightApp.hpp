@@ -5,12 +5,26 @@
 
 #include "ui/ScreenNavigation.hpp"
 
+#ifdef SIMULATOR
+#include "sim/com/BeelightCom_sim.hpp"
+#else
+#include "emb/com/BeelightCom_emb.hpp"
+#endif
+
 class BeelightApp {
    public:
     static BeelightApp *instance() {
         static BeelightApp *instance = nullptr;
         if (instance == nullptr) {
             instance = new BeelightApp();
+        }
+        return instance;
+    }
+
+    static BeelightCom *getComInstance() {
+        static BeelightCom *instance;
+        if (instance == nullptr) {
+            instance = new BeelightCom_Impl();
         }
         return instance;
     }

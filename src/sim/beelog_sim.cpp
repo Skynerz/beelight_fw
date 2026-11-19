@@ -7,7 +7,7 @@
 
 #include <fstream>
 std::ofstream out;
-static void lv_log(lv_log_level_t level, const char *buf) {
+static void lv_log(lv_log_level_t level, const char* buf) {
     std::cout << buf;
 }
 #endif
@@ -16,7 +16,7 @@ void BeeLog::init() {
 #if WIN32
     lv_log_register_print_cb(&lv_log);
     out.open("beelog.log");
-    std::streambuf *coutbuf = std::cout.rdbuf();  // save old buf
+    std::streambuf* coutbuf = std::cout.rdbuf();  // save old buf
     std::cout.rdbuf(out.rdbuf());                 // redirect std::cout to out.txt
 #endif
 }

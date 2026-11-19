@@ -17,7 +17,11 @@ set(CMAKE_C_FLAGS "-O0 -g -pedantic")
 set(SRC_DIR ${CMAKE_SOURCE_DIR}/src)
 
 # LVGL library
-set(LV_BUILD_CONF_DIR ${SRC_DIR} CACHE PATH "")
+if(WIN32)
+    set(LV_BUILD_CONF_DIR ${SRC_DIR})
+else()
+    set(LV_BUILD_CONF_DIR ${SRC_DIR} CACHE PATH "")
+endif()
 set(CONFIG_LV_BUILD_DEMOS Off)
 set(CONFIG_LV_USE_THORVG_INTERNAL Off)
 
@@ -34,7 +38,7 @@ if(SIMULATOR)
         MEMSIZE_KB=96
         CONFIG_LV_USE_SYSMON=1
         CONFIG_LV_USE_MEM_MONITOR=1
-        CONFIG_LV_USE_PERF_MONITOR=1    
+        CONFIG_LV_USE_PERF_MONITOR=1
     )
     if (WIN32)
     # built ok with https://github.com/niXman/mingw-builds-binaries/releases
