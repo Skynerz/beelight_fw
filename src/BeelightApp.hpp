@@ -31,7 +31,6 @@ class BeelightApp {
 
     void timerEvent();
 
-
    private:
     BeelightApp() {
         init();

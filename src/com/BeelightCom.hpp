@@ -29,7 +29,7 @@ class BeelightCom {
         Event::instance()->registerEvent(BleEvents::EVENT_BLE_CONNECTED);
         Event::instance()->registerEvent(BleEvents::EVENT_BLE_DISCONNECTED);
     }
-    
+
     BeeLog* getLogger() {
         return &log_m;
     }

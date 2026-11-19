@@ -1,4 +1,5 @@
 #include "BeelightCom_emb.hpp"
+
 #include "emb/ble/ble_config.h"
 
 void BeelightCom_Impl::init() {

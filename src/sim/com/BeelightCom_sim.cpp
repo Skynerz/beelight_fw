@@ -360,7 +360,7 @@ void BeelightCom_Impl::start_advertising(void) {
         std::this_thread::sleep_for(std::chrono::seconds(3));
         BeeLog::debug("bleSim", "start_advertising");
         clientConnected = true;
-        auto event     = Event::instance();
+        auto event      = Event::instance();
         event->emit(BleEvents::EVENT_BLE_CONNECTED);
     });
     advThread.detach();
@@ -369,4 +369,3 @@ void BeelightCom_Impl::start_advertising(void) {
 void BeelightCom_Impl::stop_advertising() {
     logger_m.info("stop_advertising");
 }
-

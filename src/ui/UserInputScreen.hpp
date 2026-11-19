@@ -7,7 +7,7 @@
 class UserInputScreen : public AbstractScreen {
    public:
     using SubmitInputCallBack = std::function<void(const std::string&)>;
-    
+
     struct Context : public AbstractScreen::Context {
         std::string title;
         std::string initialText;
@@ -17,8 +17,8 @@ class UserInputScreen : public AbstractScreen {
     };
 
     UserInputScreen(const std::string name = "UserInputScreen")
-        : AbstractScreen(name), currentCharIndex_m(0), inputText_m(""), defaultInputText_m(""),
-          maxInputLength_m(20), onSubmit_m(nullptr) {
+        : AbstractScreen(name), currentCharIndex_m(0), inputText_m(""), defaultInputText_m(""), maxInputLength_m(20),
+          onSubmit_m(nullptr) {
 
           };
 
@@ -36,9 +36,9 @@ class UserInputScreen : public AbstractScreen {
     }
 
    protected:
-   static constexpr int kCharWidth = 35;
-   static constexpr int kScrollAreaHeight = 50;
-   static constexpr char inputs[]  = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    static constexpr int kCharWidth        = 35;
+    static constexpr int kScrollAreaHeight = 50;
+    static constexpr char inputs[]         = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
     static void onScroll(lv_event_t* event);
     static void onInsertCharClicked(lv_event_t* event);

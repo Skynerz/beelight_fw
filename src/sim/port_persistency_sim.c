@@ -11,9 +11,8 @@ void persistency_init() {
         if ((config_file = fopen(PERSISTENCY_FILE_NAME, "r"))) {
             fclose(config_file);
             config_file = fopen(PERSISTENCY_FILE_NAME, "r+");
-        }
-        else {
-            //file doesn't exist, create it
+        } else {
+            // file doesn't exist, create it
             config_file = fopen(PERSISTENCY_FILE_NAME, "w+");
         }
     }
@@ -47,7 +46,7 @@ uint8_t persistency_read(const Key_t key, void** value, uint8_t* len) {
 }
 
 uint8_t persistency_write(const Key_t key, const void* value) {
-    uint8_t ret = 1;
+    uint8_t ret                   = 1;
     Config_entry_t* entry         = persistency_int_get(key);
     Parser_config_t* parser_entry = persistency_int_get_parser_entry_by_key(key);
     if (parser_entry != NULL) {

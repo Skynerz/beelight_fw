@@ -32,11 +32,12 @@ class ScreenNavigation {
      */
     template <typename NextScreen,
               typename std::enable_if<std::is_base_of<AbstractScreen, NextScreen>::value>::type * = nullptr>
-    void navigateTo(NavigationTransition transition = FADE_IN, bool clearHistory = false, AbstractScreen::Context* context = nullptr) {
+    void navigateTo(NavigationTransition transition = FADE_IN, bool clearHistory = false,
+                    AbstractScreen::Context *context = nullptr) {
         if (stackIndex_m < HISTORY_DEPTH) {
             ScreenInstanciator instanciator = createInstance<NextScreen>;
             AbstractScreen *newScreen       = instanciator();
-            if(context) {
+            if (context) {
                 newScreen->setContext(context);
             }
             logger_m.debug("navigateTo " + newScreen->getName() + " stackIndex_m=" + std::to_string(stackIndex_m));
@@ -51,7 +52,6 @@ class ScreenNavigation {
             logger_m.warn("History is full");
         }
     }
-
 
     void back(NavigationTransition transition = NORMAL);
     void onTimerEvent();

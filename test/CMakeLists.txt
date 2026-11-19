@@ -70,4 +70,3 @@ addTest(test_port_persistency_sim
     test_port_persistency_sim.cpp
     ${SRC_DIR}/sim/port_persistency_sim.c
     ${SRC_DIR}/sim/port_persistency_sim_int.c)
-

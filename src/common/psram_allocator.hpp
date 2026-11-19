@@ -8,7 +8,7 @@
 #endif
 
 class PSRAMAllocator {
-public:
+   public:
 #ifdef BOARD_HAS_PSRAM
     void* operator new(size_t size) {
         return ps_malloc(size);

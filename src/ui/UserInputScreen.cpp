@@ -1,6 +1,8 @@
 #include "UserInputScreen.hpp"
-#include "ScreenNavigation.hpp"
+
 #include <cstring>
+
+#include "ScreenNavigation.hpp"
 
 void UserInputScreen::populate() {
     lv_obj_t* label = lv_label_create(obj());
@@ -14,10 +16,10 @@ void UserInputScreen::populate() {
     inputArea_m = lv_label_create(obj());
     lv_obj_set_style_text_font(inputArea_m, &lv_font_montserrat_30, 0);
     lv_obj_align(inputArea_m, LV_ALIGN_CENTER, 0, -10);
-    
+
     // scroll area
     const int32_t scrollAreaWidth = 5 * getScreenWidth() / 8;
-    lv_obj_t* userKeyboard = lv_obj_create(obj());
+    lv_obj_t* userKeyboard        = lv_obj_create(obj());
     lv_obj_set_style_border_opa(userKeyboard, LV_OPA_TRANSP, 0);
     lv_obj_set_style_bg_opa(userKeyboard, LV_OPA_TRANSP, 0);
     lv_obj_align(userKeyboard, LV_ALIGN_CENTER, 0, 80);
@@ -99,7 +101,7 @@ void UserInputScreen::onScroll(lv_event_t* event) {
 
 void UserInputScreen::onInsertCharClicked(lv_event_t* event) {
     UserInputScreen* screen = static_cast<UserInputScreen*>(lv_event_get_user_data(event));
-    if(screen->inputText_m.length() < screen->maxInputLength_m) {
+    if (screen->inputText_m.length() < screen->maxInputLength_m) {
         screen->inputText_m += inputs[screen->currentCharIndex_m];
         screen->updateInputStatus();
     }
@@ -107,7 +109,7 @@ void UserInputScreen::onInsertCharClicked(lv_event_t* event) {
 
 void UserInputScreen::onRemoveCharClicked(lv_event_t* event) {
     UserInputScreen* screen = static_cast<UserInputScreen*>(lv_event_get_user_data(event));
-    if(!screen->inputText_m.empty()) {
+    if (!screen->inputText_m.empty()) {
         screen->inputText_m.pop_back();
         screen->updateInputStatus();
     }
@@ -115,7 +117,7 @@ void UserInputScreen::onRemoveCharClicked(lv_event_t* event) {
 
 void UserInputScreen::onResetButtonClicked(lv_event_t* event) {
     UserInputScreen* screen = static_cast<UserInputScreen*>(lv_event_get_user_data(event));
-    screen->inputText_m = screen->defaultInputText_m;
+    screen->inputText_m     = screen->defaultInputText_m;
     screen->updateInputStatus();
 }
 
@@ -139,7 +141,7 @@ void UserInputScreen::selectCurrentChar(uint8_t charIndex) {
 
 void UserInputScreen::updateInputStatus() {
     lv_label_set_text(inputArea_m, std::string(inputText_m + (cursorDisplayed_m ? "_" : " ")).c_str());
-    if(inputText_m.length() < minInputLength_m) {
+    if (inputText_m.length() < minInputLength_m) {
         lv_obj_set_flag(submitButton_m, LV_OBJ_FLAG_HIDDEN, true);
     } else {
         lv_obj_set_flag(submitButton_m, LV_OBJ_FLAG_HIDDEN, false);

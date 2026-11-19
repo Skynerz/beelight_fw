@@ -6,10 +6,10 @@
 
 TEST(UserInputScreen, Context) {
     UserInputScreen::Context context;
-    context.title = "Test title";
-    context.initialText = "Initial text";
+    context.title          = "Test title";
+    context.initialText    = "Initial text";
     context.maxInputLength = 10;
-    context.onSubmit = [](const std::string& input) {
+    context.onSubmit       = [](const std::string& input) {
         // Do nothing
     };
 

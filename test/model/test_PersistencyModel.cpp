@@ -22,10 +22,10 @@ TEST(PersistencyModel, instance) {
 }
 
 TEST(PersistencyModel, deviceName) {
-    PersistencyModel *instance = PersistencyModel::instance();
+    PersistencyModel *instance    = PersistencyModel::instance();
     persistency_read_return_value = 1;
-    persistency_write_called = 0;
-    persistency_read_called = 0;
+    persistency_write_called      = 0;
+    persistency_read_called       = 0;
     instance->setDeviceName("test");
     EXPECT_EQ(persistency_write_called, 1);
     EXPECT_EQ(instance->getDeviceName(), "test");
@@ -37,15 +37,15 @@ TEST(PersistencyModel, deviceName) {
 }
 
 TEST(PersistencyModel, commissionningStatus) {
-    PersistencyModel *instance = PersistencyModel::instance();
+    PersistencyModel *instance    = PersistencyModel::instance();
     persistency_read_return_value = 1;
-    persistency_write_called = 0;
-    persistency_read_called = 0;
+    persistency_write_called      = 0;
+    persistency_read_called       = 0;
     instance->setCommissioningStatus(1);
     EXPECT_EQ(persistency_write_called, 1);
     EXPECT_EQ(instance->getCommissioningStatus(), 1);
     EXPECT_EQ(persistency_read_called, 1);
-    
+
     persistency_read_return_value = 0;
     EXPECT_EQ(instance->getCommissioningStatus(), 0);
     EXPECT_EQ(persistency_read_called, 2);

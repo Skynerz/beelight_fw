@@ -4,7 +4,7 @@
 #include "com/BeelightCom.hpp"
 
 class BeelightCom_Impl : public BeelightCom {
-public:
+   public:
     void init() override;
     void uninit() override;
     void start_advertising(void) override;

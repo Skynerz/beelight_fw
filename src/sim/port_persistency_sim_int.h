@@ -1,8 +1,9 @@
 #ifndef PORT_PERSISTENCY_INT_H
 #define PORT_PERSISTENCY_INT_H
 
-#include "common/port_persistency.h"
 #include <stdio.h>
+
+#include "common/port_persistency.h"
 
 typedef struct {
     Key_t key;
@@ -29,13 +30,13 @@ typedef struct {
 } Parser_config_t;
 
 #ifndef PORT_PERSISTENCY_C
-#define GLOBAL 
+#define GLOBAL
 #else
 #define GLOBAL extern
 #endif
 GLOBAL FILE* config_file;
 
-#define PERSISTENCY_FILE_NAME (const char*)"./beelight-device.conf"
+#define PERSISTENCY_FILE_NAME (const char*) "./beelight-device.conf"
 
 void persistency_int_load_config_file(void);
 void persistency_int_write_config_file(void);

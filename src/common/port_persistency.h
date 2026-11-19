@@ -5,14 +5,14 @@
 extern "C" {
 #endif
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 typedef enum {
     NONE = 0,
     // Commissionning
     COMMISSIONNING_STATUS,
-    //BLE config
+    // BLE config
     DEVICE_NAME,
     PASSWORD,
 
@@ -28,6 +28,11 @@ void persistency_init(void);
  * @brief Deinitialize the persistency module
  */
 void persistency_deinit(void);
+
+/**
+ * @brief Clear persistency data
+ */
+void persistency_clear(void);
 
 /**
  * @brief Write a value to persistency

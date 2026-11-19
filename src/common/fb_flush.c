@@ -12,7 +12,7 @@ typedef lv_color_t color_t;
 #endif
 
 #ifndef SIMULATOR
-#define RGB565_SWAP(buf, sz) lv_draw_sw_rgb565_swap(buz, sz)
+#define RGB565_SWAP(buf, sz) lv_draw_sw_rgb565_swap(buf, sz)
 #else
 #define RGB565_SWAP(buf, sz)
 #endif
@@ -61,11 +61,11 @@ void fb_flush_callback(lv_display_t *drv, const lv_area_t *area, uint8_t *px_map
     lv_area_t flush_area;
     int32_t flush_width, flush_height;
     memcpy(&flush_area, area, sizeof(lv_area_t));
-    
+
     if ((s_flush.x_coord_align > 1) || (s_flush.y_coord_align > 1)) {
         rounder_callback(&flush_area);
     }
-    
+
     fb_flush_compute_area(&flush_area, &flush_width, &flush_height);
     uint8_t flushAreaTooBig = ((flush_width * flush_height) > s_flush.bufSize ? 1 : 0);
     if (((width >= flush_width) && (height >= flush_height)) || flushAreaTooBig)  // same size or too big

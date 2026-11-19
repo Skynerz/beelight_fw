@@ -155,7 +155,7 @@ void ble_init() {
     BLEService *navService = pServer->createService(BLEUUID(SERVICE_UUID_NAVIGATION));
 
     constexpr uint32_t writeProperties = BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_ENC |
-                               BLECharacteristic::PROPERTY_WRITE_AUTHEN;
+                                         BLECharacteristic::PROPERTY_WRITE_AUTHEN;
 
     /// ESTIMATED TIME REMAINING BEFORE ARRIVAL -------------------------------------------
     BLECharacteristic *charEta = navService->createCharacteristic(CHARAC_UUID_ETA, writeProperties);
